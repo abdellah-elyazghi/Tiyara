@@ -1,0 +1,35 @@
+name: Release
+
+# Pushing a tag such as v3.1.0 builds Tiyara and publishes it under Releases.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install stable --profile minimal
+      - name: Check that the tag matches Cargo.toml
+        run: |
+          $version = (cargo metadata --no-deps --format-version 1 --locked | ConvertFrom-Json).packages[0].version
+          if ($env:TAG -ne "v$version") { throw "Tag $env:TAG, but Cargo.toml says $version" }
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - name: Publish
+        run: |
+          Copy-Item target/release/tiyara.exe Tiyara.exe
+          $hash = (Get-FileHash Tiyara.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  Tiyara.exe" | Set-Content SHA256SUMS.txt
+          gh release create $env:TAG Tiyara.exe SHA256SUMS.txt --title "Tiyara $env:TAG" --generate-notes
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -1,0 +1,4 @@
+# Puts the C runtime inside the exe, so that it starts on a PC without the
+# Visual C++ redistributable.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

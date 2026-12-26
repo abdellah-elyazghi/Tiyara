@@ -1,0 +1,15 @@
+# Build output
+/target/
+*.pdb
+
+# Editors and system
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Files Tiyara exports: they describe the PC, never publish them
+tiyara_rapport.txt
+tiyara_journal.csv
