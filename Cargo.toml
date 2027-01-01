@@ -9,7 +9,7 @@ publish = false
 description = "Tiyara: native Windows memory, process, service and security console"
 
 [dependencies]
-eframe = { version = "=0.33.3", default-features = false, features = ["glow", "default_fonts"] }
+eframe = { version = "=0.38.1", default-features = false, features = ["glow", "default_fonts"] }
 egui_extras = { version = "=0.33.3", default-features = false }
 sysinfo = { version = "=0.37.2", default-features = false, features = ["system"] }
 serde = { version = "=1.0.230", features = ["derive"] }
